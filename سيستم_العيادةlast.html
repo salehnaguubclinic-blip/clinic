@@ -327,7 +327,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),pad=
 const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fD=d=>new Date(d+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}),fM=d=>d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'}),fT=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 const P=id=>db.patients.find(p=>p.id==id)||{name:'؟',no:0,photos:[]};
-let ui={tab:'today',scope:'month',cur:new Date(),filt:'all',bs:'new',bk:'day',oq:'',od:'',of:false};
+let ui={tab:'today',scope:'day',cur:new Date(),filt:'all',bs:'new',bk:'day',oq:'',od:'',of:false};
 function toast(s){const t=$('#t');t.textContent=s;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2600)}
 function modal(h){$('#m').innerHTML=`<div class="sheet">${h}<button class="b gray w" data-a="close">إغلاق</button></div>`;$('#m').hidden=false}
 function show(t){ui.tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#doc').textContent=db.doc+' · الطبيب';({today:tToday,ops:tOps,book:tBook})[t]()}
@@ -337,7 +337,7 @@ function found(q){q=q.trim().toLowerCase();return q?db.patients.filter(p=>p.name
 function rToday(){const k=iso(ui.cur).slice(0,ui.scope=='month'?7:10),all=db.visits.filter(v=>v.date.startsWith(k)),c=s=>all.filter(v=>v.st==s).length;
 const lab=ui.scope=='month'?fM(ui.cur)+' · الشهر كله':fD(iso(ui.cur));
 const ch=(f,t,n)=>`<button class="chip ${ui.filt==f?'on':''}" data-a="f" data-f="${f}">${t} <span>${N(n)}</span></button>`;
-$('#nav').innerHTML=`<div class="nav"><button class="arr" data-a="step" data-d="-1">◀</button><button class="lab" data-a="scope">📅 ${lab}</button><button class="arr" data-a="step" data-d="1">▶</button></div><div class="chips">${ch('wait','انتظار',c('wait'))}${ch('done','انتهى',c('done'))}${ch('all','الكل',all.length)}${ch('dil','توسيع',c('dil'))}</div>`;
+$('#nav').innerHTML=`<div class="seg" style="margin-bottom:8px"><button class="${ui.scope=='day'?'on':''}" data-a="sc2" data-s="day">النهارده</button><button class="${ui.scope=='month'?'on':''}" data-a="sc2" data-s="month">الشهر كله</button></div><div class="nav"><button class="arr" data-a="step" data-d="-1">◀</button><button class="lab" data-a="scope">📅 ${lab}</button><button class="arr" data-a="step" data-d="1">▶</button></div><div class="chips">${ch('wait','انتظار',c('wait'))}${ch('done','انتهى',c('done'))}${ch('all','الكل',all.length)}${ch('dil','توسيع',c('dil'))}</div>`;
 const vs=ui.filt=='all'?all:all.filter(v=>v.st==ui.filt);let h=`<div class="cnt">${N(vs.length)} حالة في ${ui.scope=='month'?'الشهر':'اليوم'}</div>`;
 [...new Set(vs.map(v=>v.date))].sort().reverse().forEach(d=>{const day=all.filter(v=>v.date==d).sort((a,b)=>a.t-b.t);h+=`<div class="day"><span>${fD(d)}</span><span class="tag">${N(vs.filter(v=>v.date==d).length)}</span></div>`;
 day.filter(v=>vs.includes(v)).forEach(v=>{const p=P(v.pid),n=(p.photos||[]).length,b=(s,t,cl)=>`<button class="i ${cl} ${v.st==s?'on':''}" data-a="st" data-id="${v.id}" data-s="${s}">${t}</button>`;
@@ -377,6 +377,7 @@ else if(a=='sheetq'){const f=found($('#nm').value);f.length?chart(f[0].id):toast
 else if(a=='sug'){$('#nm').value=t.textContent;$('#hint').textContent='مريض قديم: هيتسجل "إعادة".'}
 else if(a=='f'){ui.filt=d.f;rToday()}
 else if(a=='scope'){cal()}
+else if(a=='sc2'){if(d.s=='day')ui.cur=new Date();ui.scope=d.s;rToday()}
 else if(a=='step'){const x=new Date(ui.cur);ui.scope=='month'?x.setMonth(x.getMonth()+ +d.d,1):x.setDate(x.getDate()+ +d.d);ui.cur=x;rToday()}
 else if(a=='st'){const v=V(d.id);v.st=d.s;save();rToday()}
 else if(a=='del'){if(t.dataset.c){const vv=db.visits.find(v=>v.id==d.id);(vv&&vv.au||[]).forEach(k=>IM.del(k).catch(()=>{}));db.visits=db.visits.filter(v=>v.id!=d.id);save();rToday()}else{t.dataset.c=1;t.textContent='تأكيد؟';setTimeout(()=>{t.dataset.c='';t.textContent='✕'},2500)}}
