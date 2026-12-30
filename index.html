@@ -1041,4 +1041,52 @@ main>.card:has(#nm)>.hint{width:100%}main>.card:has(#nm)>.hint:empty{display:non
 .lvg{margin:5px 4px 4px;font-size:13px}
 }
 </style>
+<script>
+/* ---- المساعد الصوتي ---- */
+(()=>{
+const nz=x=>String(x||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).toLowerCase().replace(/[؟?!.،,]/g,' ').trim();
+const STOP=new Set('افتح افتحلي لي ملف المريض المريضه مريض العيان العيانه وريني هات عايز اشوف مثلا بتاع بتاعه بتاعت يا من منه خدت اخدت دفع دفعت حساب سجل جنيه كشف الكشف في كام قد ايه'.split(' '));
+const find=q=>{const w=nz(q).split(/\s+/).filter(x=>x&&!STOP.has(x)&&!/^\d+$/.test(x));if(!w.length)return[];return db.patients.filter(p=>{const n=nz(p.name);return w.every(t=>n.includes(t))})};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u)}catch(_){}};
+const out=h=>{const o=document.querySelector('#vaout');if(o)o.innerHTML=h};
+const open1=p=>{$('#m').hidden=true;chart(p.id)};
+function pick(list,fn){if(!list.length){say('مش لاقي المريض');return out('<p>مش لاقي مريض بالاسم ده.</p>')}
+if(list.length==1)return fn(list[0]);out('<p>تقصد مين؟</p>'+list.slice(0,15).map(p=>`<button class="b gray w" data-vap="${p.id}">${E(p.name)}</button>`).join(''));
+document.querySelectorAll('[data-vap]').forEach(b=>b.onclick=()=>fn(P(b.dataset.vap)))}
+function range(t){const d=new Date(),y=d.getFullYear(),m=d.getMonth(),back=n=>iso(new Date(y,m,d.getDate()-n)),now=iso(d);
+if(/امبارح/.test(t))return[back(1),back(1),'امبارح'];
+if(/اسبوع/.test(t))return[back(6),now,'آخر 7 أيام'];
+if(/شهر (اللي )?(فات|الماضي)/.test(t))return[iso(new Date(y,m-1,1)),iso(new Date(y,m,0)),'الشهر اللي فات'];
+if(/شهر/.test(t))return[iso(new Date(y,m,1)),now,'الشهر ده'];
+if(/سنه/.test(t))return[y+'-01-01',now,'السنة دي'];
+return[now,now,'النهارده']}
+function report(t){const[a,b,lbl]=range(t),vs=db.visits.filter(v=>v.date>=a&&v.date<=b),ty={},days={},money={};let total=0,none=0;
+vs.forEach(v=>{ty[v.type]=(ty[v.type]||0)+1;days[v.date]=(days[v.date]||0)+1;if(+v.fee>0){money[v.pid]=(money[v.pid]||0)+ +v.fee;total+=+v.fee}else none++});
+const top=Object.entries(days).sort((x,z)=>z[1]-x[1]).slice(0,3),sum=`${lbl}: ${N(vs.length)} زيارة، منهم ${N(ty['كشف']||0)} كشف و${N(ty['استشارة']||0)} استشارة`;
+say(sum);out(`<p><b>${sum}</b></p><p>${Object.entries(ty).map(([k,n])=>E(k)+': '+N(n)).join(' · ')}</p>`+
+(a!=b&&top.length?'<p><b>أكتر أيام</b><br>'+top.map(([d,n])=>fD(d)+': '+N(n)).join('<br>')+'</p>':'')+
+`<p><b>الفلوس المتسجلة: ${N(total)} جنيه</b>${none?`<br>${N(none)} زيارة من غير مبلغ`:''}</p>`+
+Object.entries(money).sort((x,z)=>z[1]-x[1]).map(([id,n])=>`<div>${E(P(id).name)}: ${N(n)}</div>`).join(''))}
+function run(text){const t=nz(text),num=(t.match(/\d+/)||[])[0];if(!t)return;
+if(/(خدت|دفع|سجل)/.test(t)&&num&&!/كام|قد ايه/.test(t))return pick(find(t),p=>{const v=db.visits.filter(x=>x.pid==p.id&&x.date<=iso(new Date())).sort((x,z)=>z.date.localeCompare(x.date)||z.t-x.t)[0];
+if(!v)return out('<p>المريض ده ملوش زيارات.</p>');out(`<p>أسجل ${N(+num)} جنيه على ${E(p.name)}، زيارة ${fD(v.date)}؟${v.fee?' (المتسجل حالياً '+N(v.fee)+')':''}</p><button class="b blue w" id="vaok">سجّل</button>`);
+$('#vaok').onclick=()=>{v.fee=+num;save();out('<p>اتسجل.</p>');say('اتسجل')}});
+if(/افتح|ملف/.test(t))return pick(find(t),open1);
+if(/خدت|دفع|حساب/.test(t)){const f=find(t.replace(/(النهارده|امبارح|الشهر|اللي|فات|ده|كل|عيان|واحد|اتاخد|تاخد)/g,' '));if(f.length)return pick(f,p=>{const l=db.visits.filter(v=>v.pid==p.id&&+v.fee>0),s=l.reduce((n,v)=>n+ +v.fee,0);say(p.name+' دفع '+s+' جنيه');out(`<p><b>${E(p.name)}: ${N(s)} جنيه</b></p>`+l.map(v=>`<div>${fD(v.date)} (${E(v.type)}): ${N(v.fee)}</div>`).join(''))});return report(t)}
+if(/كام|كشف|استشار|تحليل|حالات|اكتر|فلوس|دخل|ايراد|تقرير/.test(t))return report(t);
+const f=find(t);if(f.length)return pick(f,open1);
+out('<p>ما فهمتش. جرّب: «افتح ملف صابر عثمان» أو «كام كشف النهارده» أو «خدت من صابر عثمان 300».</p>')}
+let r=null;
+function listen(){if(!SR)return out('<p>المتصفح ده مش بيدعم الصوت، اكتب الأمر.</p>');try{r&&r.abort()}catch(_){}r=new SR();r.lang='ar-EG';r.onresult=e=>{const x=e.results[0][0].transcript;const i=$('#vain');if(i){i.value=x;run(x)}};r.onerror=()=>out('<p>ما سمعتش، دوس على «اتكلم» تاني أو اكتب.</p>');out('<p>سامعك...</p>');r.start()}
+const fab=document.createElement('button');fab.type='button';fab.textContent='🎙️';fab.setAttribute('aria-label','المساعد الصوتي');
+fab.style.cssText='position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:#1667d9;color:#fff;font-size:24px;z-index:5;cursor:pointer';
+document.body.append(fab);
+const vis=()=>{const n=document.querySelector('nav');fab.hidden=location.hash.startsWith('#online')||!n||!n.getClientRects().length};vis();setInterval(vis,700);
+fab.onclick=()=>{modal(`<h3>المساعد الصوتي</h3><input id="vain" placeholder="اكتب أو اتكلم"><button class="b blue w" id="vamic">🎙️ اتكلم</button><div id="vaout"></div>`);$('#vamic').onclick=listen;$('#vain').onchange=e=>run(e.target.value);listen()};
+/* خانة المبلغ في كارت الزيارة */
+const fees=()=>document.querySelectorAll('#list .card').forEach(c=>{const s=c.querySelector('[data-a="vt"]');if(!s||c.querySelector('[data-fee]'))return;const v=db.visits.find(x=>x.id==s.dataset.id);if(!v)return;const i=document.createElement('input');i.type='number';i.inputMode='numeric';i.min=0;i.placeholder='المبلغ المدفوع (جنيه)';i.dataset.fee=v.id;i.value=v.fee||'';c.append(i)});
+new MutationObserver(fees).observe(document.querySelector('#main'),{childList:true,subtree:true});fees();
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.fee;if(!id)return;const v=db.visits.find(x=>x.id==id);if(v){v.fee=Math.max(0,+e.target.value||0);save();toast('اتسجل المبلغ')}});
+})();
+</script>
 </body></html>
