@@ -1031,4 +1031,31 @@ main [data-view]:not([data-view="1"])>.card.lvo>.vr>.sn,main [data-view]:not([da
 main [data-view="3"]>.card{border:1px solid var(--line);border-bottom:0}.lvh{border:1px solid var(--line)}
 [data-view="3"] .lv>*:not(:last-child),.lvh>*:not(:last-child){border-inline-end:1px solid var(--line);padding-inline-end:4px}
 </style>
+<style>
+/* موبايل بس: ترويسة مضغوطة */
+@media screen and (max-width:599px){
+html:not(.pub) header{padding:5px 8px 0}
+header .doc{font-size:13px}header .syncBadge{font-size:11px;padding:2px 8px}
+header .hb{display:flex;flex-wrap:nowrap;gap:4px;margin:4px 0}header .hb button{flex:1 1 auto;min-width:0;white-space:nowrap;font-size:11px;padding:4px}
+header nav button{font-size:13px;padding:6px 2px;border-radius:10px 10px 0 0}
+main{padding:6px}
+main>.card:has(#nm){display:flex;flex-wrap:wrap;gap:6px;padding:7px;margin-bottom:6px}
+main>.card:has(#nm)>.row{width:100%;gap:5px}
+main>.card:has(#nm) .b{padding:6px 10px;font-size:13px;margin:0}
+main>.card:has(#nm) input{padding-top:6px;padding-bottom:6px}
+main>.card:has(#nm)>[data-a="ssimp"]{flex:1 1 0;min-width:0;width:auto;font-size:12px;padding:6px 4px}
+main>.card:has(#nm)>select{flex:1 1 0;min-width:0;width:auto;margin:0!important;padding:5px 8px;font-size:12px}
+main>.card:has(#nm)>.hint{width:100%}main>.card:has(#nm)>.hint:empty{display:none}
+.mw>.mic{top:50%;transform:translateY(-50%);width:28px;height:28px}
+.mw>.vl{position:absolute;left:38px;top:50%;transform:translateY(-50%);border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-size:11px;padding:4px 6px}
+#nav>div:first-child{margin-bottom:5px!important;gap:5px!important}
+#nav select{padding:5px 8px;font-size:13px}#nav .seg button{padding:4px 10px;font-size:12px}
+#nav .nav{margin-bottom:5px;gap:5px}#nav .nav .lab{padding:4px;font-size:13px;border-radius:10px}#nav .nav .arr{width:40px;font-size:13px;border-radius:10px}
+#nav .chips{gap:5px;margin-bottom:5px}#nav .chip{padding:3px 2px;font-size:13px;border-radius:10px}#nav .chip span{min-width:19px;height:19px;font-size:11px}
+.lvbar{font-size:12px;margin-bottom:5px}.lvbar select{padding:3px 8px;font-size:12px}
+#list>.cnt{display:none}
+#list>.day{padding:3px 10px;font-size:13px;margin-bottom:5px}
+.lvg{margin:5px 4px 4px;font-size:13px}
+}
+</style>
 </body></html>
