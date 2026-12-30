@@ -870,9 +870,9 @@ $('#bl').innerHTML=(l.length?`<div class="day"><span>نتايج البحث</span
 const srtSel=()=>`<button type="button" class="chip on" style="flex:none;padding:6px 14px" data-srt="${ui.srt=='az'?'new':'az'}">⇅ ${ui.srt=='az'?'🔤 أبجدي':'🕒 الأحدث'}</button>`;
 const azCmp=(a,b)=>String(a.name||'').trim().localeCompare(String(b.name||'').trim(),'ar');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-srt]');if(t){ui.srt=t.dataset.srt;rNew()}});
-function rNew(){if(norm(ui.pq))return rFind(norm(ui.pq));const vs=db.visits.filter(v=>v.type=='كشف'&&(!ui.nc||(ui.nc=='__none'?!v.clinic:v.clinic==ui.nc))).sort((a,b)=>b.date.localeCompare(a.date)||b.t-a.t),az=ui.srt=='az',ms=az?(vs.length?['']:[]):[...new Set(vs.map(v=>v.date.slice(0,7)))];
+function rNew(){if(norm(ui.pq))return rFind(norm(ui.pq));const vs=db.visits.filter(v=>v.type=='كشف'&&(!ui.nc||(ui.nc=='__none'?!v.clinic:v.clinic==ui.nc))).sort((a,b)=>b.date.localeCompare(a.date)||b.t-a.t),az=ui.srt=='az'||lvGet('p')=='4',ms=az?(vs.length?['']:[]):[...new Set(vs.map(v=>v.date.slice(0,7)))];
 $('#bl').innerHTML=ms.map((m,i)=>{const l=az?vs.filter((v,j)=>vs.findIndex(x=>x.pid==v.pid)==j).sort((a,b)=>azCmp(P(a.pid),P(b.pid))):vs.filter(v=>v.date.startsWith(m)),cl={};l.forEach(v=>{const c=v.clinic||'غير محدد';cl[c]=(cl[c]||0)+1});
-return `<div class="day"><span>${az?'كل المرضى':fM(new Date(m+'-01T12:00'))}</span>${i?'':srtSel()}<span class="tag">${N(l.length)} ${az?'مريض':'كشف جديد'}</span></div><div class="ph" style="margin:0 4px 8px">${Object.entries(cl).map(([c,n])=>E(c)+': '+N(n)).join(' · ')}</div><div class="pthd"><span>المريض</span><span>التليفون</span><span>السن</span><span>آخر زيارة</span><span>العيادة</span><span>نقل</span><span>إجراءات</span><span></span></div>`+l.map(v=>{const p=P(v.pid);return `<div class="card"><div class="row"><a class="nm" href="#p=${encodeURIComponent(p.id)}" data-a="sheetp" data-p="${p.id}">${E(p.name)}</a>${p.age?`<span class="tm mag">${N(curAge(p))} سنة</span>`:''}${clMove(p.id)}<span class="sp"></span><span class="tm">${fD(v.date)}</span><span class="dk tel" dir="ltr">${E([p.phone,p.phone2].filter(Boolean).join(' / ')||'—')}</span><span class="dk age">${p.age?N(curAge(p)):'—'}</span><span class="dk cln">${v.clinic?E(v.clinic):'—'}</span></div><div class="ph">${v.clinic?E(v.clinic)+' · ':''}${p.phone||p.phone2?`<span dir="ltr">${E([p.phone,p.phone2].filter(Boolean).join(' / '))}</span>`:'لا يوجد تليفون'}</div><div class="row" style="margin-top:8px"><button class="i gray grow" data-a="pd" data-p="${p.id}">بيانات شخصية</button><button class="i blue grow" data-a="redo" data-p="${p.id}">إعادة</button></div><button class="i gray w" data-wipe="${p.id}" style="margin-top:6px">مسح المريض نهائي</button></div>`}).join('')}).join('')||'<div class="empty">مفيش كشوفات جديدة لسه.</div>'}
+return `<div class="day"><span>${az?'كل المرضى':fM(new Date(m+'-01T12:00'))}</span>${i?'':srtSel()}<span class="tag">${N(l.length)} ${az?'مريض':'كشف جديد'}</span></div><div class="ph" style="margin:0 4px 8px">${Object.entries(cl).map(([c,n])=>E(c)+': '+N(n)).join(' · ')}</div><div class="pthd"><span>المريض</span><span>التليفون</span><span>السن</span><span>آخر زيارة</span><span>العيادة</span><span>نقل</span><span>إجراءات</span><span></span></div>`+l.map((v,j)=>{const p=P(v.pid),L=q=>String(P(q.pid).name||'').trim().charAt(0).replace(/[أإآ]/,'ا').toUpperCase(),hd=lvGet('p')=='4'&&(!j||L(l[j-1])!=L(v))?`<div class="day"><span>${E(L(v))}</span></div>`:'';return hd+`<div class="card"><div class="row"><a class="nm" href="#p=${encodeURIComponent(p.id)}" data-a="sheetp" data-p="${p.id}">${E(p.name)}</a>${p.age?`<span class="tm mag">${N(curAge(p))} سنة</span>`:''}${clMove(p.id)}<span class="sp"></span><span class="tm">${fD(v.date)}</span><span class="dk tel" dir="ltr">${E([p.phone,p.phone2].filter(Boolean).join(' / ')||'—')}</span><span class="dk age">${p.age?N(curAge(p)):'—'}</span><span class="dk cln">${v.clinic?E(v.clinic):'—'}</span></div><div class="ph">${v.clinic?E(v.clinic)+' · ':''}${p.phone||p.phone2?`<span dir="ltr">${E([p.phone,p.phone2].filter(Boolean).join(' / '))}</span>`:'لا يوجد تليفون'}</div><div class="row" style="margin-top:8px"><button class="i gray grow" data-a="pd" data-p="${p.id}">بيانات شخصية</button><button class="i blue grow" data-a="redo" data-p="${p.id}">إعادة</button></div><button class="i gray w" data-wipe="${p.id}" style="margin-top:6px">مسح المريض نهائي</button></div>`}).join('')}).join('')||'<div class="empty">مفيش كشوفات جديدة لسه.</div>'}
 async function bkDl(){toast('بجهز النسخة...');const _im={},tm=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r(null),ms))]);let miss=0;try{for(const k of allK()){const u=await tm(IML.get(k).catch(()=>null),3000);if(u)_im[k]=u;else miss++}}catch(_){}
 let txt;try{txt=JSON.stringify(Object.keys(_im).length?{...db,_im}:db)}catch(e){toast('مشكلة في تجهيز النسخة');return false}
 const name='clinic-backup-'+iso(new Date())+'.txt';
@@ -919,6 +919,27 @@ else if(a=='audel'){if(t.dataset.c){const i=+t.dataset.i,k=(v.au||[])[i];if(k){I
 document.addEventListener('change',e=>{const t=e.target;if(t.id!='af'&&t.id!='ag')return;const fs=[...t.files],vid=window.auV;t.value='';if(!fs.length)return;toast('بحفظ الصورة...');
 (async()=>{let n=0;for(const f of fs){const u=await new Promise(r=>auImg(f,r));if(!u){toast('الصورة دي مش مقروءة، جرب صورة تانية');continue}const k=uid();try{await IM.put(k,u)}catch(_){return toast('معرفتش أحفظ الصورة، تأكد من إعدادات المتصفح')}const v=db.visits.find(x=>x.id==vid);if(!v){IM.del(k).catch(()=>{});return}(v.au=v.au||[]).push(k);n++;save()}
 if(n){toast('اتحفظت ورقة الأوتوريف');const v=db.visits.find(x=>x.id==vid);if(ui.vf==vid&&ui.vt=='au'&&$('#vp'))$('#vp').innerHTML=vpanel(v);if(ui.tab=='today'&&$('#list'))rToday()}})()});
+/* ---- أشكال عرض القوائم ---- */
+function lvGet(k){try{return localStorage.getItem('clinic_list_'+k)||'1'}catch(_){return (window.lvMem||{})[k]||'1'}}
+(()=>{const open=new Set(),NAMES=[['1','كروت (الشكل الحالي)'],['2','سطور مضغوطة'],['3','جدول'],['4','مقسّمة مجموعات']];
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function line(card,today){const nm=card.querySelector('.nm');if(!nm)return;const row=el('div','lv'),a=nm.cloneNode(true),key=nm.dataset.id||nm.dataset.p;
+let n='',mid='',st;
+if(today){n=(card.querySelector('.sn')||{}).textContent||'';mid=(card.querySelector('[data-a="vt"]')||{}).value||'';const c=card.classList,k=c.contains('done')?'done':c.contains('dil')?'dil':'wait';st=el('span','lvb '+k,{done:'انتهى',dil:'توسيع',wait:'انتظار'}[k])}
+else{const d=card.querySelector('.row>.tm:not(.mag)'),cl=card.querySelector('.cln');mid=cl?cl.textContent:'';st=el('span','lvd',d?d.textContent.split('،').pop().trim():'')}
+const b=el('button','lvx',open.has(key)?'▴':'▾');b.type='button';b.dataset.lvx=key;b.setAttribute('aria-label','تفاصيل');
+row.append(el('span','lvn',n),a,el('span','lvm',mid),st,b);card.prepend(row);card.classList.toggle('lvo',open.has(key))}
+function decorate(box,k){if(!box||box.querySelector(':scope>.lvbar'))return;const today=k=='t',v=lvGet(k),cards=[...box.querySelectorAll(':scope>.card')];
+box.dataset.view=v;
+if(v!='1')cards.forEach((c,i)=>{line(c,today);if(!today){const n=c.querySelector('.lvn');if(n)n.textContent=(i+1).toLocaleString('ar-EG')}});
+if(v=='3')box.querySelectorAll(':scope>.day').forEach(d=>{const h=el('div','lvh');(today?['#','الاسم','النوع','الحالة','']:['#','الاسم','العيادة','آخر زيارة','']).forEach(t=>h.append(el('span','',t)));let at=d;while(at.nextElementSibling&&!at.nextElementSibling.matches('.card,.day'))at=at.nextElementSibling;at.after(h)});
+if(v=='4'&&today)box.querySelectorAll(':scope>.day').forEach(d=>{const l=[];let x=d.nextElementSibling;while(x&&!x.matches('.day')){if(x.matches('.card'))l.push(x);x=x.nextElementSibling}
+[['توسيع',c=>c.classList.contains('dil')],['انتظار',c=>c.classList.contains('wait')&&!c.classList.contains('dil')],['انتهى',c=>c.classList.contains('done')]].forEach(([t,f])=>{const g=l.filter(f);if(g.length)box.insertBefore(el('div','lvg',t+' ('+g.length.toLocaleString('ar-EG')+')'),x);g.forEach(c=>box.insertBefore(c,x))})});
+const bar=el('label','lvbar','شكل القائمة'),sel=document.createElement('select');sel.dataset.lvs=k;NAMES.forEach(([val,t])=>{const o=new Option(t,val);o.selected=val==v;sel.add(o)});bar.append(sel);box.prepend(bar)}
+const run=()=>{decorate(document.querySelector('#list'),'t');decorate(document.querySelector('#bl.pl'),'p')};
+new MutationObserver(run).observe(document.querySelector('#main'),{childList:true,subtree:true});run();
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.lvs;if(!k)return;try{localStorage.setItem('clinic_list_'+k,e.target.value)}catch(_){(window.lvMem=window.lvMem||{})[k]=e.target.value}k=='t'?rToday():rNew()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lvx]');if(!b)return;const k=b.dataset.lvx;open.has(k)?open.delete(k):open.add(k);b.textContent=open.has(k)?'▴':'▾';b.closest('.card').classList.toggle('lvo',open.has(k))})})();
 /* ---- عدد المرضى في الصفحة (جميع المرضى) ---- */
 (()=>{let size=20,page=1,key='';
 try{const x=localStorage.getItem('clinic_pgsize');if(x!==null)size=+x}catch(_){}
@@ -989,4 +1010,25 @@ const arm=()=>{if(!history.state||!history.state.trap)history.pushState({trap:1}
 addEventListener('popstate',e=>{if(!e.state||!e.state.trap)history.go(1)});
 })();
 </script>
+<style>
+.lvbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:14px}.lvbar select{flex:1;width:auto;margin:0;max-width:260px}
+.lv,.lvh{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,80px) minmax(0,76px) 36px;gap:6px;align-items:center}
+.lv .nm{font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lvn,.lvm,.lvd{font-size:12px;color:var(--mut);overflow:hidden;white-space:nowrap}
+.lvb{font-size:12px;border-radius:8px;padding:2px 4px;text-align:center;background:var(--soft)}.lvb.done{background:#2fa84f;color:#fff}.lvb.dil{background:#b8801a;color:#fff}
+.lvx{border:0;background:var(--soft);color:var(--ink);border-radius:8px;height:30px;font:inherit;cursor:pointer}
+main #list[data-view]:not([data-view="1"]),#bl.pl[data-view]:not([data-view="1"]){display:block}
+main [data-view]:not([data-view="1"])>.card{display:block;padding:6px 8px;margin-bottom:4px;border-radius:10px}
+main [data-view]:not([data-view="1"])>.card[hidden]{display:none}
+main [data-view]:not([data-view="1"])>.card:not(.lvo)>:not(.lv){display:none!important}
+main [data-view]:not([data-view="1"])>.card.lvo>.lv{margin-bottom:8px}
+main [data-view]:not([data-view="1"])>.card.lvo>.vr{display:flex}
+main [data-view]:not([data-view="1"])>.tdh,main [data-view]:not([data-view="1"])>.pthd{display:none}
+main [data-view="3"]>.card{margin:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
+.lvh{padding:6px 8px;font-size:12px;font-weight:700;background:var(--soft);border-bottom:1px solid var(--line)}.lvh[hidden]{display:none}
+.lvg{font-weight:700;font-size:14px;margin:10px 4px 6px}
+main [data-view]:not([data-view="1"])>.card.lvo>.vr>.sn,main [data-view]:not([data-view="1"])>.card.lvo>.vr>.nm{display:none}
+.card.dil .lvn,.card.dil .lvm{color:inherit}
+main [data-view="3"]>.card{border:1px solid var(--line);border-bottom:0}.lvh{border:1px solid var(--line)}
+[data-view="3"] .lv>*:not(:last-child),.lvh>*:not(:last-child){border-inline-end:1px solid var(--line);padding-inline-end:4px}
+</style>
 </body></html>
