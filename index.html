@@ -1077,12 +1077,13 @@ if(/كام|كشف|استشار|تحليل|حالات|اكتر|فلوس|دخل|ا
 const f=find(t);if(f.length)return pick(f,open1);
 out('<p>ما فهمتش. جرّب: «افتح ملف صابر عثمان» أو «كام كشف النهارده» أو «خدت من صابر عثمان 300».</p>')}
 let r=null;
-function listen(){if(!SR)return out('<p>المتصفح ده مش بيدعم الصوت، اكتب الأمر.</p>');try{r&&r.abort()}catch(_){}r=new SR();r.lang='ar-EG';r.onresult=e=>{const x=e.results[0][0].transcript;const i=$('#vain');if(i){i.value=x;run(x)}};r.onerror=()=>out('<p>ما سمعتش، دوس على «اتكلم» تاني أو اكتب.</p>');out('<p>سامعك...</p>');r.start()}
+const fail=why=>{out(`<p>المايك المباشر مش شغال (${E(why)}). دوس في الخانة، وبعدين دوس على 🎤 اللي في الكيبورد، اتكلم، ودوس «نفّذ».</p>`);const i=$('#vain');if(i)i.focus()};
+function listen(){if(!SR)return fail('غير مدعوم');try{r&&r.abort();r=new SR();r.lang='ar-EG';r.onresult=e=>{const x=e.results[0][0].transcript,i=$('#vain');if(i){i.value=x;run(x)}};r.onerror=e=>fail(e.error);out('<p>سامعك...</p>');r.start()}catch(_){fail('تعذر التشغيل')}}
 const fab=document.createElement('button');fab.type='button';fab.textContent='🎙️';fab.setAttribute('aria-label','المساعد الصوتي');
 fab.style.cssText='position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:#1667d9;color:#fff;font-size:24px;z-index:5;cursor:pointer';
 document.body.append(fab);
 const vis=()=>{const n=document.querySelector('nav');fab.hidden=location.hash.startsWith('#online')||!n||!n.getClientRects().length};vis();setInterval(vis,700);
-fab.onclick=()=>{modal(`<h3>المساعد الصوتي</h3><input id="vain" placeholder="اكتب أو اتكلم"><button class="b blue w" id="vamic">🎙️ اتكلم</button><div id="vaout"></div>`);$('#vamic').onclick=listen;$('#vain').onchange=e=>run(e.target.value);listen()};
+fab.onclick=()=>{modal(`<h3>المساعد الصوتي</h3><input id="vain" placeholder="اكتب أو اتكلم"><button class="b blue w" id="vamic">🎙️ اتكلم</button><button class="b gray w" id="vago">نفّذ</button><div id="vaout"></div>`);$('#vamic').onclick=listen;$('#vago').onclick=()=>run($('#vain').value);$('#vain').onchange=e=>run(e.target.value);listen()};
 /* خانة المبلغ في كارت الزيارة */
 const fees=()=>document.querySelectorAll('#list .card').forEach(c=>{const s=c.querySelector('[data-a="vt"]');if(!s||c.querySelector('[data-fee]'))return;const v=db.visits.find(x=>x.id==s.dataset.id);if(!v)return;const i=document.createElement('input');i.type='number';i.inputMode='numeric';i.min=0;i.placeholder='المبلغ المدفوع (جنيه)';i.dataset.fee=v.id;i.value=v.fee||'';c.append(i)});
 new MutationObserver(fees).observe(document.querySelector('#main'),{childList:true,subtree:true});fees();
