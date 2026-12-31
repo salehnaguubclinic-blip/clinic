@@ -1119,23 +1119,19 @@ main #list[data-view] .vr>.tel{font-size:16px}
 }
 </style>
 <style>
-/* تكبير الجزء العلوي: موبايل وتابلت فقط (شاشات اللمس) */
+/* مقاسات قائمة اليوم: موبايل وتابلت فقط (شاشات اللمس) */
 @media (hover:none) and (pointer:coarse){
-.hb button{padding-block:calc(8px + var(--x,6px)/2);font-size:15px}
-header nav button{padding-block:calc(12px + var(--x,6px)/2);font-size:17px}
-#nm,#main>.card .b,#nav select,#nav .seg button{padding-block:calc(11px + var(--x,6px)/2);font-size:17px}
-#nav .nav .lab,#nav .chip{padding-block:calc(12px + var(--x,6px)/2);font-size:19px}
-#nav .nav .arr{width:60px;font-size:20px}
+:root{--u:calc(min(100vw,600px) / 1080)}
+.hb button{min-height:calc(var(--u)*74);font-size:calc(var(--u)*36)}
+header nav button{min-height:calc(var(--u)*113);font-size:calc(var(--u)*42)}
+#main>.card:has(#nm){padding:calc(var(--u)*28)}
+#nm{height:calc(var(--u)*132);font-size:calc(var(--u)*42)}
+#main>.card:has(#nm) .b{min-height:calc(var(--u)*110);font-size:calc(var(--u)*42)}
+#nav .seg button,#nav select,#nav .nav .lab,#nav .nav .arr{height:calc(var(--u)*110);padding-block:0;font-size:calc(var(--u)*42)}
+#nav .nav .arr{width:calc(var(--u)*121)}
+#nav .chip{height:calc(var(--u)*121);padding-block:0;font-size:calc(var(--u)*42)}
+#nav .chip span{min-width:calc(var(--u)*61);height:calc(var(--u)*61);font-size:calc(var(--u)*36)}
+#nav>div,#nav .chips{margin-bottom:calc(var(--u)*32)}
 }
 </style>
-<script>
-(()=>{const touch=matchMedia('(hover:none) and (pointer:coarse)'),root=document.documentElement;let x=6;
-function fit(){const c=document.querySelector('#nav .chips');
-if(!touch.matches||!c||!c.offsetHeight||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
-const gap=innerHeight*0.465-(c.getBoundingClientRect().bottom+scrollY);
-const n=Math.max(0,Math.min(70,x+gap/7));
-if(Math.abs(n-x)>.5){x=n;root.style.setProperty('--x',x+'px');requestAnimationFrame(fit)}}
-new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.getElementById('main'),{childList:true,subtree:true});
-addEventListener('resize',fit);addEventListener('load',fit);fit()})();
-</script>
 </body></html>
