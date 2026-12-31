@@ -1149,7 +1149,7 @@ header nav button{min-height:calc(var(--u)*113);font-size:calc(var(--u)*42)}
 (()=>{const m=document.createElement('button');m.type='button';m.textContent='Bold';m.hidden=true;
 m.style.cssText='position:fixed;z-index:2147483647;padding:10px 24px;border:0;border-radius:10px;background:#111;color:#fff;font:800 17px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)';
 document.body.appendChild(m);let t=null;
-const show=()=>{const a=document.activeElement;if(!a||!a.matches('textarea[data-f]')||a.selectionStart==a.selectionEnd){m.hidden=true;return}t=a;m.hidden=false;const r=a.getBoundingClientRect(),h=window.visualViewport?visualViewport.height:innerHeight;m.style.left=Math.max(8,r.left+r.width/2-m.offsetWidth/2)+'px';m.style.top=Math.max(8,Math.min(r.bottom+8,h-m.offsetHeight-8))+'px'};
+const show=()=>{const a=document.activeElement;if(!a||!a.matches('textarea[data-f]')||a.selectionStart==a.selectionEnd){m.hidden=true;return}t=a;m.hidden=false;const r=a.getBoundingClientRect(),h=window.visualViewport?visualViewport.height:innerHeight;m.style.left=Math.max(8,r.left+r.width/2-m.offsetWidth/2)+'px';m.style.top=(r.bottom+36)+'px';const key=a.selectionStart+':'+a.selectionEnd;if(r.bottom+36+m.offsetHeight>h&&m.dataset.k!=key){m.dataset.k=key;a.scrollIntoView({block:'center'})}};
 document.addEventListener('selectionchange',show);document.addEventListener('select',show,true);document.addEventListener('scroll',show,true);
 ['pointerdown','mousedown','touchstart'].forEach(n=>m.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 const bold=e=>{e.preventDefault();if(!t||m.hidden)return;const v=t.value;let i=t.selectionStart,j=t.selectionEnd;
