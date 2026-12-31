@@ -1144,6 +1144,16 @@ header nav button{min-height:calc(var(--u)*113);font-size:calc(var(--u)*42)}
 #nav .chip span{min-width:calc(var(--u)*61);height:calc(var(--u)*61);font-size:calc(var(--u)*36)}
 #nav>div,#nav .chips{margin-bottom:calc(var(--u)*32)}
 }
+/* تابلت بس: تصغير مربعات الجزء العلوي (الموبايل والكمبيوتر زي ما هما) */
+@media (hover:none) and (pointer:coarse) and (min-width:600px) and (min-height:600px){
+:root{--u:.36px}
+main>.card:has(#nm){display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:8px}
+main>.card:has(#nm)>.row{width:100%;gap:6px}
+main>.card:has(#nm) .b{margin:0;padding-block:6px}
+main>.card:has(#nm)>[data-a="ssimp"]{flex:1 1 0;min-width:0;width:auto}
+main>.card:has(#nm)>select{flex:1 1 0;min-width:0;width:auto;margin:0!important;padding-block:6px}
+main>.card:has(#nm)>.hint{width:100%}main>.card:has(#nm)>.hint:empty{display:none}
+}
 </style>
 <script>
 (()=>{const m=document.createElement('button');m.type='button';m.textContent='Bold';m.hidden=true;
