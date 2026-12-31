@@ -1007,6 +1007,9 @@ const go=(list,i)=>{const n=list[i+step];if(i<0||!n)return false;document.active
 const row=r=>{const l=shown(r.querySelectorAll('button'));return go(l,l.findIndex(x=>x.classList.contains('on')))};
 /* patient sheet: only its own tabs */
 const vf=el.closest('#vf');if(vf){const r=vf.querySelector('.vt');if(r)row(r);return}
+/* online booking page: go straight to the next main tab, skipping its inner lists */
+const mt=shown(document.querySelectorAll('nav .tab')),cur=mt.findIndex(x=>x.classList.contains('on'));
+if(cur>=0&&mt[cur].textContent.includes('حجز أونلاين')){go(mt,cur);return}
 /* inner lists first: the row under the finger, else the lowest switch on the page */
 const r=el.closest('.seg,.chips')||shown(document.querySelectorAll('#main .seg')).pop();
 if(r&&row(r))return;
