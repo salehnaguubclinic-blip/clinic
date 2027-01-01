@@ -1088,6 +1088,9 @@ main>.card:has(#nm)>.hint{width:100%}main>.card:has(#nm)>.hint:empty{display:non
 #list>.cnt{display:none}
 #list>.day{padding:3px 10px;font-size:13px;margin-bottom:5px}
 .lvg{margin:5px 4px 4px;font-size:13px}
+/* موبايل: إخفاء اسم العيادة من سطر المريض عشان الاسم يبان */
+#bl .lv,#bl .lvh{grid-template-columns:28px minmax(0,1fr) minmax(0,76px) 36px}
+#bl .lv>.lvm,#bl .lvh>:nth-child(3){display:none}
 }
 </style>
 <style>
