@@ -581,7 +581,7 @@ else if(a=='sug'){$('#nm').value=t.textContent;$('#hint').textContent='مريض 
 else if(a=='f'){ui.filt=d.f;rToday()}
 else if(a=='scope'){cal()}
 else if(a=='sc2'){if(d.s=='day')ui.cur=new Date();ui.scope=d.s;rToday()}
-else if(a=='step'){const x=new Date(ui.cur);ui.scope=='month'?x.setMonth(x.getMonth()+ +d.d,1):x.setDate(x.getDate()+ +d.d);ui.cur=x;rToday()}
+else if(a=='step'){const x=new Date(ui.cur);ui.scope=='month'?x.setMonth(x.getMonth()+ +d.d,1):x.setDate(x.getDate()+ +d.d);ui.cur=x;if(ui.scope=='day'&&iso(ui.cur)<iso(new Date()))ui.filt='all';rToday()}
 else if(a=='st'){const v=V(d.id);if(d.s=='dil'){if(v.st=='wait'&&v.tw){v.tw=0;delete v.dil;delete v.dd}else{modal('<b>💧 قطرة التوسيع</b>'+dilBtns(v));return}}else{v.st=d.s;if(d.s=='wait')v.tw=0}save();rToday()}
 else if(a=='vsum'){const v=V(d.id),has=x=>Object.values(x.c||{}).some(y=>y&&y.length!==0),x=has(v)?v:pvs(v).find(has);modal((x?sum(x):'<div class="empty">لسه مفيش ملخص زيارة للمريض ده.</div>')+(x===v?'':auSum(v)+phV(v))+phBox(v.pid)+`<button class="b blue w" data-a="sheetp" data-p="${v.pid}">كل الزيارات</button><button class="b gray w" data-a="oldv" data-id="${v.id}">تعديل الزيارة</button>`)}
 else if(a=='del'){if(t.dataset.c){const vv=db.visits.find(v=>v.id==d.id);[...(vv&&vv.au||[]),...(vv&&vv.ph||[])].forEach(k=>IM.del(k).catch(()=>{}));db.visits=db.visits.filter(v=>v.id!=d.id);save();rToday()}else{t.dataset.c=1;t.textContent='تأكيد؟';setTimeout(()=>{t.dataset.c='';t.textContent='✕'},2500)}}
