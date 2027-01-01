@@ -697,7 +697,7 @@ let c=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','
 for(let i=1;i<=n;i++){const d=k+'-'+pad(i);c+=`<button class="cd ${d==td?'td':''} ${ui.scope=='day'&&d==iso(ui.cur)?'sel':''}" data-a="cday" data-d="${d}">${N(i)}${cnt[d]?`<span>${N(cnt[d])}</span>`:''}</button>`}
 modal(`<div class="row"><button class="arr i gray" data-a="cmo" data-d="-1">◀</button><b class="grow big" style="text-align:center;font-size:19px">${fM(b)}${ui.vcl?`<br><small>${E(ui.vcl)}</small>`:''}</b><button class="arr i gray" data-a="cmo" data-d="1">▶</button></div><div class="cal">${c}</div><div class="row"><button class="b blue grow" data-a="cwhole">الشهر كله (${N(Object.values(cnt).reduce((s,x)=>s+x,0))})</button><button class="b gray grow" data-a="ctoday">النهاردة</button></div>`)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,d=t.dataset,go=()=>{$('#m').hidden=true;rToday()};
-if(a=='cmo')cal(new Date(ui.cm.getFullYear(),ui.cm.getMonth()+ +d.d,1,12));else if(a=='cday'){ui.cur=new Date(d.d+'T12:00');ui.scope='day';go()}
+if(a=='cmo')cal(new Date(ui.cm.getFullYear(),ui.cm.getMonth()+ +d.d,1,12));else if(a=='cday'){ui.cur=new Date(d.d+'T12:00');ui.scope='day';if(d.d<iso(new Date()))ui.filt='all';go()}
 else if(a=='cwhole'){ui.cur=new Date(ui.cm);ui.scope='month';go()}else if(a=='ctoday'){ui.cur=new Date();ui.scope='day';go()}});
 /* ---- voice dictation (Web Speech API) ---- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
