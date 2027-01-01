@@ -1025,7 +1025,15 @@ if(location.hash.startsWith('#online'))return;
 const arm=()=>{if(!history.state||!history.state.trap)history.pushState({trap:1},'')};
 /* browsers only honour the entry if it is added after a user touch */
 ['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,arm,true));
-addEventListener('popstate',e=>{if(!e.state||!e.state.trap)history.go(1)});
+/* back or a tap on the dark area closes the open popup only */
+/* personal data: save typed changes on any way out */
+const savePd=()=>{const b=document.querySelector('#m:not([hidden]) [data-a=psave]');if(b&&[...document.querySelectorAll('#pn,#pp,#pp2,#pa,#pt')].some(x=>x.value!==x.defaultValue))b.click()};
+addEventListener('click',e=>{if(e.target.closest('#bk,#m [data-a=close]'))savePd()},true);
+const closeM=()=>{const m=document.getElementById('m');if(!m||m.hidden)return;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();savePd();m.hidden=true};
+let downOut=false;
+addEventListener('pointerdown',e=>{downOut=e.target.id=='m'},true);
+addEventListener('click',e=>{if(downOut&&e.target.id=='m')closeM();downOut=false});
+addEventListener('popstate',e=>{if(!e.state||!e.state.trap){closeM();history.go(1)}});
 })();
 </script>
 <style>
