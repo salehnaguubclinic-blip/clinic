@@ -1062,6 +1062,14 @@ main [data-view]:not([data-view="1"])>.card.lvo>.vr>.sn,main [data-view]:not([da
 .card.dil .lvn,.card.dil .lvm{color:inherit}
 main [data-view="3"]>.card{border:1px solid var(--line);border-bottom:0}.lvh{border:1px solid var(--line)}
 [data-view="3"] .lv>*:not(:last-child),.lvh>*:not(:last-child){border-inline-end:1px solid var(--line);padding-inline-end:4px}
+/* لابتوب: السطر ياخد عرض الصفحة كله */
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine){
+#bl.pl:not([data-view="1"])>.card>.lv{grid-column:1/-1;grid-row:1}
+#bl.pl:not([data-view="1"]) .lv,#bl.pl:not([data-view="1"])>.lvh{grid-template-columns:34px minmax(0,1fr) 220px 160px 44px;gap:10px}
+#bl.pl .lvw{justify-content:flex-start}#bl.pl:not([data-view="1"])>.card .lvw .nm{flex:0 1 auto}
+#bl.pl:not([data-view="1"])>.card.lvo>.row:first-child>*,#bl.pl:not([data-view="1"])>.card.lvo>.row:not(:first-child),#bl.pl:not([data-view="1"])>.card.lvo>[data-wipe]{grid-row:2}
+#bl.pl:not([data-view="1"])>.card.lvo>.ph[dir=auto]{grid-row:3}
+}
 </style>
 <style>
 /* موبايل بس: ترويسة مضغوطة */
