@@ -972,7 +972,7 @@ let n='',mid='',st;
 if(today){n=(card.querySelector('.sn')||{}).textContent||'';mid=(card.querySelector('[data-a="vt"]')||{}).value||'';const c=card.classList,k=c.contains('done')?'done':c.contains('dil')?'dil':'wait';st=el('span','lvb '+k,{done:'انتهى',dil:'توسيع',wait:'انتظار'}[k])}
 else{const d=card.querySelector('.row>.tm:not(.mag)'),cl=card.querySelector('.cln');mid=cl?cl.textContent:'';st=el('span','lvd',d?d.textContent.split('،').pop().trim():'')}
 const b=el('button','lvx',open.has(key)?'▴':'▾');b.type='button';b.dataset.lvx=key;b.setAttribute('aria-label','تفاصيل');
-let c=a;if(nm.dataset.no){c=el('span','lvw');c.append(a,el('span','lvf','ملف '+(+nm.dataset.no).toLocaleString('ar-EG')))} /* file number, all devices */
+let c=a;if(nm.dataset.no){c=el('span','lvw');const ag=((card.querySelector('.dk.age')||{}).textContent||'').trim();c.append(a,el('span','lvf','ملف '+(+nm.dataset.no).toLocaleString('ar-EG')+(ag&&ag!='—'?' · '+ag+' سنة':'')))} /* file number, all devices */
 row.append(el('span','lvn',n),c,el('span','lvm',mid),st,b);card.prepend(row);card.classList.toggle('lvo',open.has(key))}
 function decorate(box,k){if(!box||box.querySelector(':scope>.lvbar'))return;const today=k=='t';if(today){box.dataset.view='1';return}const v=lvGet(k),cards=[...box.querySelectorAll(':scope>.card')];
 box.dataset.view=v;
