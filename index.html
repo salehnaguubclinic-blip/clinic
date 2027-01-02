@@ -60,7 +60,7 @@ textarea{min-height:90px}
 .d8 .rxh,.d8 .rxf{border:1px solid #000}.d8 .rxi{border:1px solid #888;padding:4px 6px}.d9 .rxh,.d9 .rxf{color:#666;border-bottom:1px solid #ddd}.d10 .rxh{background:#14263a;color:#fff}.d10 .rxf{background:#e6e9ee}
 @media print{@page{margin:0}body.pr>*:not(#pv){display:none!important}body.pr #pv{position:static;background:#fff;padding:0;overflow:visible}body.pr .pvb,body.pr .pvh{display:none}body.pr #pv .rxin{outline:none}body.pr #pv .rx{box-shadow:none}}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.cw{text-align:center;color:var(--mut);font-size:13px}.cd{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 0;font:inherit;font-weight:700;min-height:50px}.cd span{position:absolute;top:2px;left:3px;background:var(--blue);color:#fff;border-radius:10px;font-size:11px;min-width:18px;line-height:18px}.cd.td{border:2px solid var(--blue)}.cd.sel{background:var(--navy);color:#fff}
-#t{position:fixed;bottom:80px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#000c;color:#fff;padding:10px 18px;border-radius:20px;z-index:10}
+#t{position:fixed;bottom:80px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#000c;color:#fff;padding:10px 18px;border-radius:20px;z-index:20}
 body{font-size:14px}main{padding:10px}.card{padding:10px;border-radius:14px;margin-bottom:8px}.b{padding:8px 14px;font-size:14px}.i{padding:6px 10px;font-size:13px}input,select,textarea{padding:8px 10px;font-size:14px;border-radius:10px}
 .doc{font-size:15px}.hb{margin:6px 0}.hb button{padding:6px 11px;font-size:12px}nav button{font-size:15px;padding:9px 4px}
 .nav{margin-bottom:8px}.nav .lab{font-size:15px;padding:8px}.nav .arr{width:44px;font-size:15px}.chips{gap:6px;margin-bottom:8px}.chip{font-size:14px;padding:8px 2px;border-width:1.5px}.chip span{min-width:22px;height:22px;font-size:12px}
@@ -1007,8 +1007,8 @@ pOv.addEventListener('click',async e=>{const b=e.target.closest('[data-a=prl]');
   if(!currentUid)return toast('سجل دخول الأول');
   const c=pOv.cloneNode(true);c.querySelectorAll('style,.pvb,.pvh').forEach(x=>x.remove());
   const html=c.innerHTML;if(new Blob([html]).size>900000)return toast('الورقة حجمها كبير ومش هتتبعت');
-  const id=String(Date.now());b.disabled=true;toast('بتتبعت للابتوب...');
-  const stop=()=>{if(prWait){clearTimeout(prWait.tm);prWait.un();prWait=null}b.disabled=false};stop();b.disabled=true;
+  const id=String(Date.now());b.disabled=true;b.textContent='⏳ مستني اللابتوب...';toast('بتتبعت للابتوب...');
+  const stop=()=>{if(prWait){clearTimeout(prWait.tm);prWait.un();prWait=null}b.disabled=false;b.textContent='💻 اطبع على اللابتوب'};stop();b.disabled=true;b.textContent='⏳ مستني اللابتوب...';
   try{
     prWait={un:onSnapshot(prRef(),sn=>{const j=sn.data();if(j&&j.id==id&&j.done){stop();toast('اللابتوب بعتها للطابعة ✓')}},()=>{}),
       tm:setTimeout(()=>{stop();toast('اللابتوب ما ردش. اتأكد إنه فاتح السيستم')},25000)};
