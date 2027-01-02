@@ -1203,4 +1203,28 @@ const x=v.slice(i,j),w=x.startsWith('**')&&x.endsWith('**')?x.slice(2,-2):x.spli
 t.setRangeText(w,i,j,'end');t.dispatchEvent(new Event('input',{bubbles:true}));m.hidden=true};
 m.addEventListener('touchend',bold);m.addEventListener('click',bold)})();
 </script>
+<script>
+/* تغيير اختيارات حدة الإبصار ومقاس النضارة (وضغط العين) ببكرة الماوس */
+(()=>{let last=null,acc=0,time=0;
+addEventListener('wheel',e=>{
+const s=e.target.closest&&e.target.closest('select[data-f]');
+if(!s||s.disabled||e.ctrlKey||!e.deltaY)return;
+e.preventDefault();
+const d=e.deltaY*(e.deltaMode?40:1),now=Date.now();
+if(s!==last||now-time>250||d*acc<0)acc=0;
+last=s;time=now;acc+=d;
+if(Math.abs(acc)<40)return;
+const step=acc>0?1:-1;acc=0;
+let o=[...s.options].filter(x=>x.value!=='');
+/* Sphere و Cylinder: لفوق ناحية الموجب ولتحت ناحية السالب */
+const signed=/^g[sc][01]$/.test(s.dataset.f);
+if(signed)o.sort((a,b)=>b.value-a.value);
+const i=o.findIndex(x=>x.value===s.value);
+const n=i<0?(signed?o.find(x=>+x.value===0):o[0]):o[Math.max(0,Math.min(o.length-1,i+step))];
+if(!n||n.value===s.value)return;
+s.value=n.value;
+s.dispatchEvent(new Event('input',{bubbles:true}));
+s.dispatchEvent(new Event('change',{bubbles:true}));
+},{passive:false});})();
+</script>
 </body></html>
